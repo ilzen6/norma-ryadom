@@ -18,8 +18,14 @@ test.describe.configure({ mode: 'serial' });
 test('сценарий защиты: от нормы до записи обеда в дневник', async ({ page }) => {
   await openFlutterApp(page);
 
+  await test.step('онбординг: согласие с политикой конфиденциальности', async () => {
+    await expect(text(page, 'Шаг 1 из 5')).toBeVisible();
+    await page.getByRole('checkbox', { name: 'Принимаю политику конфиденциальности' }).click();
+    await button(page, 'Далее').click();
+  });
+
   await test.step('онбординг: параметры тела и расчёт нормы', async () => {
-    await expect(text(page, 'Шаг 1 из 3')).toBeVisible();
+    await expect(text(page, 'Шаг 2 из 5')).toBeVisible();
     await typeInto(page, 'Возраст, лет', '25');
     await typeInto(page, 'Рост, см', '165');
     await typeInto(page, 'Вес, кг', '62');
@@ -32,12 +38,14 @@ test('сценарий защиты: от нормы до записи обед�
     await button(page, 'Далее').click();
   });
 
-  await test.step('онбординг: предпочтения и геолокация', async () => {
-    await expect(text(page, 'Шаг 2 из 3')).toBeVisible();
+  await test.step('онбординг: предпочтения, вкусы и геолокация', async () => {
+    await expect(text(page, 'Шаг 3 из 5')).toBeVisible();
     await page.getByRole('checkbox', { name: 'Без свинины' }).click();
     await screenshot(page, 'app-02-preferences');
     await button(page, 'Далее').click();
-    await expect(text(page, 'Шаг 3 из 3')).toBeVisible();
+    await expect(text(page, 'Шаг 4 из 5')).toBeVisible();
+    await button(page, 'Далее').click();
+    await expect(text(page, 'Шаг 5 из 5')).toBeVisible();
     await button(page, 'Разрешить геолокацию').click();
     await expect(text(page, 'Геолокация разрешена')).toBeVisible();
     await screenshot(page, 'app-03-location');
